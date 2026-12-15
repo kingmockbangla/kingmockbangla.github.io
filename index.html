@@ -1,1 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JiTTU — Creator &amp; Developer of KingMock</title>
+<meta name="description" content="Official developer portfolio of JiTTU — Full-Stack PHP Web Developer, UI/UX Designer & Creator of KingMock (kingmock.site.je).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+    --bg:#f4f6fb;
+    --bg-grad:radial-gradient(circle at 12% 10%,rgba(99,102,241,0.12),transparent 42%),radial-gradient(circle at 88% 18%,rgba(245,158,11,0.10),transparent 38%),linear-gradient(180deg,#f8fafc 0%,#eef2f9 100%);
+    --card:linear-gradient(155deg,#ffffff 0%,#f1f5f9 100%);
+    --card-pro:linear-gradient(155deg,#f0f9ff 0%,#e0f2fe 100%);
+    --card-max:linear-gradient(150deg,#fffbeb 0%,#fef3c7 55%,#fde68a 100%);
+    --border:#cbd5e1;
+    --border-pro:#7dd3fc;
+    --border-max:#f59e0b;
+    --text:#0f172a;
+    --text-2:#334155;
+    --muted:#64748b;
+    --primary:#4f46e5;
+    --primary-2:#6366f1;
+    --green:#16a34a;
+    --amber:#d97706;
+    --clay-card:
+        0 14px 26px -8px rgba(15,23,42,0.14),
+        0 4px 10px -2px rgba(15,23,42,0.06),
+        inset 0 2px 3px rgba(255,255,255,0.92),
+        inset 0 -3px 6px rgba(15,23,42,0.06);
+    --clay-pill:
+        0 8px 16px -5px rgba(15,23,42,0.14),
+        0 2px 5px -1px rgba(15,23,42,0.06),
+        inset 0 2px 2px rgba(255,255,255,0.9),
+        inset 0 -2px 4px rgba(15,23,42,0.08);
+    --clay-press:
+        0 3px 6px -2px rgba(15,23,42,0.16),
+        inset 0 3px 6px rgba(15,23,42,0.16);
+}
+html[data-theme="dark"]{
+    --bg:#0d0c18;
+    --bg-grad:radial-gradient(circle at 12% 10%,rgba(99,102,241,0.18),transparent 42%),radial-gradient(circle at 88% 18%,rgba(245,158,11,0.12),transparent 38%),linear-gradient(180deg,#111021 0%,#0b0a14 100%);
+    --card:linear-gradient(155deg,#1d1a38 0%,#121024 100%);
+    --card-pro:linear-gradient(155deg,#172546 0%,#101933 100%);
+    --card-max:linear-gradient(155deg,#3b2208 0%,#261404 100%);
+    --border:#33324a;
+    --border-pro:#3b82f6;
+    --border-max:#f59e0b;
+    --text:#f8fafc;
+    --text-2:#e2e8f0;
+    --muted:#94a3b8;
+    --clay-card:
+        0 14px 28px -8px rgba(0,0,0,0.62),
+        0 4px 12px -2px rgba(0,0,0,0.42),
+        inset 0 1px 2px rgba(255,255,255,0.14),
+        inset 0 -3px 6px rgba(0,0,0,0.52);
+    --clay-pill:
+        0 8px 16px -5px rgba(0,0,0,0.55),
+        0 2px 6px -1px rgba(0,0,0,0.38),
+        inset 0 1px 2px rgba(255,255,255,0.16),
+        inset 0 -2px 4px rgba(0,0,0,0.45);
+    --clay-press:
+        0 3px 6px -2px rgba(0,0,0,0.6),
+        inset 0 3px 7px rgba(0,0,0,0.62);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    font-family:'Inter','Noto Sans Bengali',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    background-image:var(--bg-grad);
+    background-attachment:fixed;
+    color:var(--text);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+
+.km-topbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    background:rgba(248,250,252,0.82);
+    border-bottom:1.5px solid var(--border);
+}
+html[data-theme="dark"] .km-topbar{
+    background:rgba(17,16,33,0.84);
+}
+.km-topbar-inner{
+    max-width:1000px;
+    margin:0 auto;
+    padding:10px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+.km-brand{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-weight:900;
+    font-size:1.05rem;
+    letter-spacing:-0.02em;
+}
+.km-brand-badge{
+    width:34px;
+    height:34px;
+    border-radius:11px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#fbbf24 0%,#d97706 100%);
+    color:#fffbeb;
+    border:1.5px solid #fef08a;
+    box-shadow:var(--clay-pill);
+    animation:kmCrownBob 2.2s ease-in-out infinite;
+}
+.km-nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.km-pill-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:8px 13px;
+    border-radius:12px;
+    border:1.5px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    font:inherit;
+    font-size:.8rem;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:var(--clay-pill);
+    transition:transform .16s cubic-bezier(0.34,1.56,0.64,1),box-shadow .16s ease;
+}
+.km-pill-btn:hover{transform:translateY(-1.5px)}
+.km-pill-btn:active{transform:scale(.97);box-shadow:var(--clay-press)}
+.km-pill-btn.primary{
+    background:linear-gradient(135deg,#4f46e5 0%,#6366f1 100%);
+    border-color:#818cf8;
+    color:#ffffff;
+}
+.km-pill-btn.gold{
+    background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);
+    border-color:#fde68a;
+    color:#ffffff;
+}
+
+.km-wrap{
+    max-width:1000px;
+    margin:0 auto;
+    padding:18px 16px 32px;
+}
+
+@keyframes kmCrownBob{
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-2px) scale(1.06)}
+}
+@keyframes kmRainbowGlow{
+    0%{
+        border-color:#ff2a85;
+        box-shadow:0 0 14px rgba(255,42,133,0.45),0 0 26px rgba(124,58,237,0.26),var(--clay-card);
+    }
+    33%{
+        border-color:#00d2ff;
+        box-shadow:0 0 15px rgba(0,210,255,0.48),0 0 28px rgba(59,130,246,0.28),var(--clay-card);
+    }
+    66%{
+        border-color:#facc15;
+        box-shadow:0 0 16px rgba(250,204,21,0.52),0 0 30px rgba(249,115,22,0.30),var(--clay-card);
+    }
+    100%{
+        border-color:#ff2a85;
+        box-shadow:0 0 14px rgba(255,42,133,0.45),0 0 26px rgba(124,58,237,0.26),var(--clay-card);
+    }
+}
+
+.km-hero{
+    border:2px solid #f59e0b;
+    border-radius:24px;
+    padding:22px;
+    background:var(--card);
+    box-shadow:var(--clay-card);
+    animation:kmRainbowGlow 5s linear infinite;
+    margin-bottom:18px;
+}
+.km-hero-grid{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:18px;
+    align-items:center;
+}
+.km-avatar{
+    width:86px;
+    height:86px;
+    border-radius:24px;
+    background:linear-gradient(135deg,#4f46e5 0%,#06b6d4 55%,#10b981 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+    font-weight:900;
+    color:#fff;
+    border:2px solid rgba(255,255,255,0.85);
+    box-shadow:var(--clay-pill);
+    position:relative;
+    flex-shrink:0;
+}
+.km-avatar-status{
+    position:absolute;
+    bottom:-4px;
+    right:-4px;
+    background:#16a34a;
+    color:#fff;
+    font-size:.66rem;
+    font-weight:800;
+    padding:2px 7px;
+    border-radius:99px;
+    border:2px solid #fff;
+}
+html[data-theme="dark"] .km-avatar-status{border-color:#121024}
+.km-hero-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.km-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:4px 10px;
+    border-radius:99px;
+    font-size:.73rem;
+    font-weight:800;
+    border:1px solid var(--border);
+    background:rgba(99,102,241,0.12);
+    color:#4f46e5;
+}
+html[data-theme="dark"] .km-chip{color:#a5b4fc;background:rgba(99,102,241,0.22)}
+.km-chip.gold{background:rgba(245,158,11,0.16);color:#b45309;border-color:rgba(245,158,11,0.4)}
+html[data-theme="dark"] .km-chip.gold{color:#fcd34d}
+.km-chip.green{background:rgba(22,163,74,0.15);color:#15803d;border-color:rgba(22,163,74,0.35)}
+html[data-theme="dark"] .km-chip.green{color:#6ee7b7}
+
+.km-hero h1{
+    margin:0 0 6px;
+    font-size:1.55rem;
+    font-weight:900;
+    letter-spacing:-0.02em;
+    line-height:1.2;
+}
+.km-hero p{
+    margin:0 0 14px;
+    color:var(--text-2);
+    font-size:.92rem;
+    max-width:680px;
+}
+.km-hero-btns{display:flex;gap:9px;flex-wrap:wrap}
+
+.km-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:11px;
+    margin-bottom:20px;
+}
+.km-stat{
+    padding:14px;
+    border-radius:18px;
+    border:1.5px solid var(--border);
+    background:var(--card);
+    box-shadow:var(--clay-card);
+    text-align:center;
+}
+.km-stat strong{
+    display:block;
+    font-size:1.25rem;
+    font-weight:900;
+    color:var(--text);
+}
+.km-stat span{
+    display:block;
+    font-size:.75rem;
+    font-weight:700;
+    color:var(--muted);
+    margin-top:2px;
+}
+
+.km-sec-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin:6px 0 12px;
+    flex-wrap:wrap;
+}
+.km-sec-head h2{
+    margin:0;
+    font-size:1.12rem;
+    font-weight:900;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.km-sec-ico{
+    width:28px;
+    height:28px;
+    border-radius:9px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:.82rem;
+    box-shadow:var(--clay-pill);
+}
+
+.km-grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+    margin-bottom:22px;
+}
+.km-grid-2{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+    margin-bottom:22px;
+}
+.km-card{
+    border:1.5px solid var(--border);
+    border-radius:20px;
+    padding:16px;
+    background:var(--card);
+    box-shadow:var(--clay-card);
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    transition:transform .18s cubic-bezier(0.34,1.56,0.64,1);
+}
+.km-card:hover{transform:translateY(-3px)}
+.km-card.pro{background:var(--card-pro);border-color:var(--border-pro)}
+.km-card.max{background:var(--card-max);border:2px solid var(--border-max)}
+html[data-theme="dark"] .km-card.max{color:#fef3c7}
+.km-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.km-card h3{margin:0;font-size:1rem;font-weight:900}
+.km-card p{margin:0;font-size:.84rem;color:var(--text-2);line-height:1.48}
+html[data-theme="dark"] .km-card.max p{color:#fde68a}
+
+.km-points{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:.82rem}
+.km-points li{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.km-points li > span:last-child{flex:1;min-width:0}
+.km-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:20px;
+    height:20px;
+    min-width:20px;
+    border-radius:999px;
+    font-size:.69rem;
+    font-weight:900;
+    color:#fff;
+    margin-top:1px;
+    box-shadow:0 2px 6px rgba(15,23,42,0.18),inset 0 1px 1px rgba(255,255,255,0.45);
+}
+.km-n1{background:linear-gradient(135deg,#ec4899 0%,#db2777 100%)}
+.km-n2{background:linear-gradient(135deg,#06b6d4 0%,#0284c7 100%)}
+.km-n3{background:linear-gradient(135deg,#f59e0b 0%,#ea580c 100%)}
+.km-n4{background:linear-gradient(135deg,#8b5cf6 0%,#6d28d9 100%)}
+.km-n5{background:linear-gradient(135deg,#10b981 0%,#059669 100%)}
+
+.km-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.km-tag{
+    font-size:.71rem;
+    font-weight:800;
+    padding:3px 9px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:rgba(127,127,160,0.1);
+}
+
+.km-credits-box{
+    border:1.5px solid var(--border);
+    border-radius:22px;
+    padding:18px;
+    background:var(--card);
+    box-shadow:var(--clay-card);
+    margin-bottom:20px;
+}
+.km-credits-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:10px;
+}
+.km-credit-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:rgba(127,127,160,0.06);
+    font-size:.83rem;
+}
+.km-credit-row span{color:var(--muted);font-weight:700}
+.km-credit-row strong{font-weight:800;text-align:right}
+
+.km-footer{
+    margin-top:10px;
+    padding:16px 14px;
+    border-radius:20px;
+    border:1.5px solid var(--border);
+    background:var(--card);
+    box-shadow:var(--clay-card);
+    text-align:center;
+    font-size:.86rem;
+    font-weight:700;
+    color:var(--text-2);
+}
+.km-footer small{
+    display:block;
+    margin-top:5px;
+    font-size:.75rem;
+    color:var(--muted);
+    font-weight:600;
+}
+
+@media (max-width:780px){
+    .km-grid-3{grid-template-columns:1fr}
+    .km-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+    .km-hero-grid,.km-grid-2,.km-credits-grid{grid-template-columns:1fr}
+    .km-avatar{width:72px;height:72px;font-size:1.65rem}
+    .km-hero h1{font-size:1.32rem}
+    .km-hero{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+    .km-brand-badge,.km-hero,.km-card,.km-pill-btn{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="km-topbar">
+    <div class="km-topbar-inner">
+        <a href="https://kingmock.site.je" target="_blank" rel="noopener" class="km-brand">
+            <span class="km-brand-badge"><i class="fa-solid fa-crown"></i></span>
+            <span>King Mock <small style="font-weight:700;opacity:.65;font-size:.75rem">Dev</small></span>
+        </a>
+        <div class="km-nav-actions">
+            <a href="https://kingmock.site.je" target="_blank" rel="noopener" class="km-pill-btn gold"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Platform</a>
+            <button type="button" class="km-pill-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeText">Dark</span></button>
+        </div>
+    </div>
+</header>
+
+<main class="km-wrap">
+
+    <section class="km-hero">
+        <div class="km-hero-grid">
+            <div class="km-avatar">
+                J
+                <span class="km-avatar-status">DEV</span>
+            </div>
+            <div>
+                <div class="km-hero-tags">
+                    <span class="km-chip gold"><i class="fa-solid fa-crown"></i> Founder &amp; Lead Developer</span>
+                    <span class="km-chip"><i class="fa-solid fa-code"></i> Full-Stack PHP &amp; UI/UX</span>
+                    <span class="km-chip green"><i class="fa-solid fa-location-dot"></i> Salar, West Bengal</span>
+                </div>
+                <h1>JiTTU</h1>
+                <p>Creator, system architect, and UI/UX designer of <strong>King Mock (kingmock.site.je)</strong> — a fast, mobile-first Bengali &amp; English online mock test, All Tests Pass, and study notes platform built for competitive government &amp; railway exam aspirants.</p>
+                <div class="km-hero-btns">
+                    <a href="https://kingmock.site.je" target="_blank" rel="noopener" class="km-pill-btn primary"><i class="fa-solid fa-rocket"></i> Visit kingmock.site.je</a>
+                    <a href="https://mycodingtools.in" target="_blank" rel="noopener" class="km-pill-btn"><i class="fa-solid fa-terminal"></i> SGU TECH Portal</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" class="km-pill-btn"><i class="fa-brands fa-youtube" style="color:#dc2626"></i> YouTube Tutorials</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="km-stats">
+        <div class="km-stat">
+            <strong>King Mock</strong>
+            <span>kingmock.site.je</span>
+        </div>
+        <div class="km-stat">
+            <strong>100% Custom</strong>
+            <span>Zero-Bloat PHP Core</span>
+        </div>
+        <div class="km-stat">
+            <strong>Clay UI</strong>
+            <span>Light &amp; Dark Adaptive</span>
+        </div>
+        <div class="km-stat">
+            <strong>Telegram API</strong>
+            <span>Instant OTP &amp; Alerts</span>
+        </div>
+    </section>
+
+    <div class="km-sec-head">
+        <h2><span class="km-sec-ico" style="background:linear-gradient(135deg,#4f46e5,#6366f1)"><i class="fa-solid fa-layer-group"></i></span> Platform Architecture &amp; Systems Built</h2>
+    </div>
+
+    <section class="km-grid-3">
+        <article class="km-card">
+            <div class="km-card-top">
+                <h3>CBT Mock Test Engine</h3>
+                <span class="km-chip"><i class="fa-solid fa-file-pen"></i> Core</span>
+            </div>
+            <p>Real exam-interface mock test engine supporting Bengali &amp; English question banks, negative marking, section timers, and instant rank &amp; solution analysis.</p>
+            <ul class="km-points">
+                <li><span class="km-num km-n1">1</span><span>Chapter-wise &amp; full-length railway, SSC, and state exam series</span></li>
+                <li><span class="km-num km-n2">2</span><span>Attempt history with accuracy scorecards &amp; wrong-question reporting</span></li>
+                <li><span class="km-num km-n3">3</span><span>Series cloning, bulk import &amp; teacher revenue-sharing console</span></li>
+            </ul>
+        </article>
+
+        <article class="km-card pro">
+            <div class="km-card-top">
+                <h3>All Tests Pass &amp; Wallet</h3>
+                <span class="km-chip"><i class="fa-solid fa-bolt"></i> Pro</span>
+            </div>
+            <p>Multi-tier subscription engine (Pass, Pass Pro, Pass Pro Max) with instant UPI QR checkout, referral wallet credits, and automated expiry tracking.</p>
+            <ul class="km-points">
+                <li><span class="km-num km-n2">1</span><span>Flexible 1-Year, 2-Year, 3-Year &amp; Lifetime pass validity plans</span></li>
+                <li><span class="km-num km-n4">2</span><span>Wallet balance auto-apply, promo coupons &amp; referral rewards</span></li>
+                <li><span class="km-num km-n5">3</span><span>One-click admin verification with automatic wallet refund on reject</span></li>
+            </ul>
+        </article>
+
+        <article class="km-card max">
+            <div class="km-card-top">
+                <h3>Study Notes &amp; Help Chat</h3>
+                <span class="km-chip gold"><i class="fa-solid fa-crown"></i> Max</span>
+            </div>
+            <p>Tier-gated PDF study material library and real-time student-admin help chat with live notifications and mobile-first admin management.</p>
+            <ul class="km-points">
+                <li><span class="km-num km-n3">1</span><span>Free &amp; Pass-exclusive PDF notes with drag-and-drop sorting</span></li>
+                <li><span class="km-num km-n1">2</span><span>Direct support chat system with clickable links &amp; admin moderation</span></li>
+                <li><span class="km-num km-n5">3</span><span>Telegram Bot webhook integration for instant OTP &amp; order alerts</span></li>
+            </ul>
+        </article>
+    </section>
+
+    <div class="km-sec-head">
+        <h2><span class="km-sec-ico" style="background:linear-gradient(135deg,#14b8a6,#3b82f6)"><i class="fa-solid fa-microchip"></i></span> Tech Stack &amp; Ecosystem Projects</h2>
+    </div>
+
+    <section class="km-grid-2">
+        <div class="km-card">
+            <h3>Core Technologies</h3>
+            <p>Engineered for high speed on mobile networks using lightweight server-side rendering and custom vanilla JavaScript.</p>
+            <div class="km-tags">
+                <span class="km-tag">PHP 8+ &amp; PDO MySQL</span>
+                <span class="km-tag">HTML5 &amp; Modern CSS3</span>
+                <span class="km-tag">Vanilla JavaScript</span>
+                <span class="km-tag">Cloudflare SSL &amp; DNS</span>
+                <span class="km-tag">Telegram Bot API</span>
+                <span class="km-tag">UPI Deep-Link &amp; QR</span>
+                <span class="km-tag">Claymorphism UI</span>
+            </div>
+        </div>
+
+        <div class="km-card">
+            <h3>Other Web Portals &amp; Channels</h3>
+            <ul class="km-points">
+                <li><span class="km-num km-n1">1</span><span><strong>King Mock (kingmock.site.je):</strong> Flagship online mock test &amp; study notes platform.</span></li>
+                <li><span class="km-num km-n2">2</span><span><strong>SGU TECH (mycodingtools.in):</strong> Developer tools, PHP scripts &amp; web tutorials.</span></li>
+                <li><span class="km-num km-n5">3</span><span><strong>জিতু টেক এক্স &amp; SGU TECH YouTube:</strong> Tech guides, coding tutorials &amp; exam prep resources.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="km-credits-box">
+        <div class="km-sec-head" style="margin-top:0">
+            <h2><span class="km-sec-ico" style="background:linear-gradient(135deg,#f59e0b,#ea580c)"><i class="fa-solid fa-award"></i></span> Platform Credits &amp; Attribution</h2>
+        </div>
+        <div class="km-credits-grid">
+            <div class="km-credit-row">
+                <span>Platform Name</span>
+                <strong>King Mock (kingmock.site.je)</strong>
+            </div>
+            <div class="km-credit-row">
+                <span>Concept, Design &amp; Code</span>
+                <strong>JiTTU</strong>
+            </div>
+            <div class="km-credit-row">
+                <span>Design System</span>
+                <strong>King Mock Claymorphism UI (Light &amp; Dark)</strong>
+            </div>
+            <div class="km-credit-row">
+                <span>Icons &amp; Typography</span>
+                <strong>Font Awesome 6 · Inter &amp; Noto Sans Bengali</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer class="km-footer">
+        <div>&copy; 2026 King Mock &bull; সত্যম শিবম সুন্দরম ❤️🤍💚</div>
+        <small>Designed &amp; Developed with passion by <strong>JiTTU</strong> &middot; <a href="https://kingmock.site.je" target="_blank" rel="noopener" style="text-decoration:underline">kingmock.site.je</a></small>
+    </footer>
+
+</main>
+
+<script>
+(function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var icon = document.getElementById('themeIcon');
+    var text = document.getElementById('themeText');
+    var saved = localStorage.getItem('km_dev_theme');
+    if (saved === 'dark' || saved === 'light') {
+        root.setAttribute('data-theme', saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.setAttribute('data-theme', 'dark');
+    }
+    function syncBtn() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        if (text) text.textContent = isDark ? 'Light' : 'Dark';
+    }
+    syncBtn();
+    if (btn) {
+        btn.addEventListener('click', function () {
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            localStorage.setItem('km_dev_theme', next);
+            syncBtn();
+        });
+    }
+})();
+</script>
+</body>
+</html>
 
